@@ -11,23 +11,37 @@
 <meta name="description" content="Bei diesen Banken und Karten werbe ich dich und gebe dir den Großteil meiner Werberprämie ab.">
 <style>
 :root {
-  --bg: #eef0ec;
+  color-scheme: light dark;
+  --tinte: #10372a;
+  --tinte-text: #edf6f0;
+  --tinte-leise: #a9cdb8;
+  --mint: #8fd3ad;
+  --papier: #f1f4ef;
   --flaeche: #ffffff;
-  --linie: #e1e4df;
-  --text: #15171a;
-  --leise: #5f656b;
+  --linie: #e1e6df;
+  --text: #17201b;
+  --leise: #5b6760;
   --geld: #0a7a4c;
-  --frist-bg: #fff1d6;
+  --geld-bg: #e3f3ea;
+  --knopf: #10372a;
+  --knopf-text: #ffffff;
+  --frist-bg: #fff0cf;
   --frist: #8a5300;
+  --serif: ui-serif, Charter, "Iowan Old Style", Cambria, "Noto Serif", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121413;
-    --flaeche: #1c1f1d;
-    --linie: #2c302d;
-    --text: #eef1ee;
-    --leise: #9aa19c;
-    --geld: #4fd69a;
+    --tinte: #123a2c;
+    --papier: #0d1310;
+    --flaeche: #161d19;
+    --linie: #26302a;
+    --text: #e9f0ec;
+    --leise: #98a59e;
+    --geld: #5fd8a0;
+    --geld-bg: #173327;
+    --knopf: #5fd8a0;
+    --knopf-text: #0b241a;
     --frist-bg: #3a2c12;
     --frist: #ffc766;
   }
@@ -35,91 +49,171 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--papier);
   color: var(--text);
-  font: 400 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 400 1rem/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
-main { max-width: 40rem; margin: 0 auto; padding: 1.25rem 1rem 4rem; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--geld); outline-offset: 3px; border-radius: 6px; }
 
+/* Kopf: tiefgrünes Band mit Guilloche wie auf einem Geldschein */
+.kopf { background: var(--tinte); color: var(--tinte-text); overflow: hidden; }
+.kopf-innen { position: relative; max-width: 40rem; margin: 0 auto; padding: 1.25rem 1rem 5.5rem; }
+.kopf :focus-visible { outline-color: var(--mint); }
+.rosette {
+  position: absolute; z-index: 0; top: -7rem; right: -9rem; width: 28rem; height: 28rem;
+  color: var(--mint); opacity: .32; pointer-events: none;
+}
+.rosette { fill: none; stroke: currentColor; stroke-width: .6; stroke-dasharray: 1; }
+.rosette g { animation: stich 2.6s cubic-bezier(.3, 0, .2, 1) both; }
+.rosette g:nth-of-type(2) { animation-delay: .3s; }
+.rosette g:nth-of-type(3) { animation-delay: .6s; }
+@keyframes stich { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.kopf-innen > :not(.rosette) { position: relative; z-index: 1; }
+
 .profil {
   display: inline-flex; align-items: center; gap: .6rem;
-  background: var(--flaeche); border: 1px solid var(--linie);
+  background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .16);
   border-radius: 999px; padding: .3rem .9rem .3rem .3rem;
   text-decoration: none; font-weight: 500; font-size: .95rem;
 }
 .profil .avatar {
   width: 2rem; height: 2rem; border-radius: 50%;
   display: grid; place-items: center;
-  background: var(--text); color: var(--bg); font-weight: 800;
+  background: var(--mint); color: var(--tinte); font: 700 1.05rem/1 var(--serif);
 }
-.profil small { color: var(--leise); font-weight: 400; }
+.profil small { color: var(--tinte-leise); font-weight: 400; }
 
-h1 { font-size: clamp(2.1rem, 8vw, 3.2rem); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; margin: 2.5rem 0 1rem; }
-.intro { color: var(--leise); font-size: 1.05rem; max-width: 32rem; margin: 0 0 2.5rem; }
-.intro a { color: var(--text); }
+h1 {
+  font: 600 clamp(2.3rem, 8.5vw, 3.5rem)/1.04 var(--serif);
+  letter-spacing: -.015em; margin: 2.75rem 0 1.75rem; max-width: 13em; text-wrap: balance;
+}
+.ablauf { list-style: none; margin: 0; padding: 0; counter-reset: a; max-width: 30rem; color: var(--tinte-leise); }
+.ablauf li { counter-increment: a; position: relative; padding-left: 2.4rem; }
+.ablauf li + li { margin-top: .7rem; }
+.ablauf li::before {
+  content: counter(a); position: absolute; left: 0; top: -.05rem;
+  width: 1.65rem; height: 1.65rem; border-radius: 50%; border: 1px solid var(--mint);
+  color: var(--mint); font: 600 .95rem/1.55rem var(--serif); text-align: center;
+}
+.ablauf a { color: var(--tinte-text); }
 
-.liste { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 22px; overflow: hidden; }
+/* Liste: ein Blatt, das über das Band ragt */
+main { max-width: 40rem; margin: -3.5rem auto 0; padding: 0 1rem 4rem; position: relative; }
+.liste {
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 1px 0 var(--linie), 0 18px 40px -24px rgb(16 55 42 / .45);
+}
 .deal + .deal { border-top: 1px solid var(--linie); }
 .deal summary {
   display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: .9rem;
-  padding: 1.1rem 1.1rem; cursor: pointer; list-style: none;
+  padding: 1rem 1.1rem; cursor: pointer; list-style: none;
 }
+.deal summary:hover { background: color-mix(in srgb, var(--papier) 60%, transparent); }
 .deal summary::-webkit-details-marker { display: none; }
 .deal summary::after {
-  content: ""; width: .5rem; height: .5rem;
+  content: ""; width: .45rem; height: .45rem;
   border-right: 2px solid var(--leise); border-bottom: 2px solid var(--leise);
   transform: rotate(45deg) translateY(-2px); transition: transform .2s;
 }
 .deal[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
-.punkt { width: .75rem; height: .75rem; border-radius: 4px; background: var(--c); box-shadow: 0 0 0 1px var(--linie); }
-.name b { display: block; font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.punkt {
+  width: 2.75rem; height: 2.75rem; border-radius: 30%;
+  display: grid; place-items: center;
+  background: var(--c); color: var(--t, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent);
+  font: 800 var(--g, 1rem)/1 var(--sans); letter-spacing: -.03em;
+}
+.name b { display: block; font-weight: 650; font-size: 1.05rem; line-height: 1.25; }
 .name small { color: var(--leise); font-size: .88rem; }
-.frist { display: inline-block; margin-left: .35rem; padding: .05rem .5rem; border-radius: 999px; background: var(--frist-bg); color: var(--frist); font-weight: 500; font-size: .78rem; }
-.frist.offen { background: var(--bg); color: var(--leise); }
-.betrag { text-align: right; font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; color: var(--geld); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.1; }
-.betrag small { display: block; font-weight: 500; font-size: .78rem; letter-spacing: 0; color: var(--leise); }
-.betrag.text { font-size: 1rem; }
+.frist { display: inline-block; margin-left: .35rem; padding: .05rem .5rem; border-radius: 999px; background: var(--frist-bg); color: var(--frist); font-weight: 500; font-size: .76rem; }
+.frist.offen { background: var(--papier); color: var(--leise); }
+.betrag {
+  text-align: right; white-space: nowrap; color: var(--geld);
+  font: 600 1.7rem/1 var(--serif); letter-spacing: -.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.betrag.text { font-size: 1.05rem; }
 
-.inhalt { padding: 0 1.1rem 1.4rem 2.75rem; }
+.inhalt { padding: .25rem 1.1rem 1.5rem 4.75rem; }
 .inhalt p, .inhalt ol { margin: .5rem 0; }
-.inhalt ol { padding-left: 1.2rem; }
-.inhalt li + li { margin-top: .25rem; }
-.inhalt h3 { font-size: .95rem; margin: 1.1rem 0 .2rem; }
-.hinweis { color: var(--leise); font-size: .92rem; }
+.inhalt h3 { font: 600 1.05rem/1.3 var(--serif); margin: 1.2rem 0 .6rem; }
+.inhalt ol { list-style: none; padding: 0; counter-reset: s; }
+.inhalt li { counter-increment: s; position: relative; padding-left: 2.1rem; }
+.inhalt li + li { margin-top: .45rem; }
+.inhalt li::before {
+  content: counter(s); position: absolute; left: 0; top: .1rem;
+  width: 1.4rem; height: 1.4rem; border-radius: 50%;
+  background: var(--geld-bg); color: var(--geld); font: 700 .8rem/1.4rem var(--serif); text-align: center;
+}
+.hinweis { color: var(--leise); font-size: .9rem; background: var(--papier); border-radius: 12px; padding: .75rem .95rem; }
+.inhalt .hinweis { margin-top: 1.1rem; }
 .los {
-  display: inline-block; margin-top: 1rem;
-  font: 700 .98rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--text); color: var(--flaeche);
-  border: 0; border-radius: 999px; padding: .75rem 1.25rem;
-  text-decoration: none; cursor: pointer;
+  display: inline-block; margin-top: 1.1rem;
+  font: 600 .98rem var(--sans);
+  background: var(--knopf); color: var(--knopf-text);
+  border-radius: 999px; padding: .8rem 1.35rem;
+  text-decoration: none;
+}
+.los:hover { filter: brightness(1.12); }
+
+/* Aufklappen sanft, wo der Browser es kann */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .deal::details-content { height: 0; overflow: clip; transition: height .28s ease, content-visibility .28s allow-discrete; }
+  .deal[open]::details-content { height: auto; }
 }
 
-footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
+footer { margin-top: 2.5rem; color: var(--leise); font-size: .85rem; }
 
 @media (max-width: 30rem) {
-  .deal summary { gap: .7rem; padding: 1rem .9rem; }
-  .inhalt { padding: 0 .9rem 1.3rem; }
+  .deal summary { gap: .75rem; padding: .95rem .9rem; }
+  .punkt { width: 2.5rem; height: 2.5rem; }
+  .betrag { font-size: 1.5rem; }
+  .inhalt { padding: .25rem .9rem 1.4rem; }
+  .los { display: block; text-align: center; }
+  .rosette { top: -8rem; right: -6rem; width: 22rem; height: 22rem; }
+  h1 { margin: 2.25rem 0 1.5rem; }
+  .ablauf { font-size: .95rem; }
 }
-@media (prefers-reduced-motion: reduce) { .deal summary::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rosette g { animation: none; }
+  .deal summary::after { transition: none; }
+  .deal::details-content { transition: none; }
+}
 </style>
 </head>
 <body>
+<header class="kopf">
+  <div class="kopf-innen">
+    <svg class="rosette" viewBox="-160 -160 320 320" aria-hidden="true" focusable="false">
+<defs>
+<path id="g1" pathLength="1" d="M128.0 0.0 134.1 2.9 139.2 6.1 142.5 9.3 143.5 12.6 141.9 15.5 138.1 18.2 132.6 20.4 126.1 22.2 119.5 23.8 113.9 25.3 110.0 26.9 108.2 29.0 108.7 31.7 111.3 35.1 115.4 39.2 120.3 43.8 125.0 48.6 128.7 53.3 130.7 57.5 130.5 60.9 128.1 63.2 123.6 64.3 117.6 64.5 110.9 64.0 104.2 63.2 98.4 62.7 94.1 62.9 91.7 64.2 91.3 66.9 92.6 71.0 95.1 76.3 98.1 82.3 100.8 88.4 102.7 94.1 103.1 98.7 101.8 101.8 98.7 103.1 94.1 102.7 88.4 100.8 82.3 98.1 76.3 95.1 71.0 92.6 66.9 91.3 64.2 91.7 62.9 94.1 62.7 98.4 63.2 104.2 64.0 110.9 64.5 117.6 64.3 123.6 63.2 128.1 60.9 130.5 57.5 130.7 53.3 128.7 48.6 125.0 43.8 120.3 39.2 115.4 35.1 111.3 31.7 108.7 29.0 108.2 26.9 110.0 25.3 113.9 23.8 119.5 22.2 126.1 20.4 132.6 18.2 138.1 15.5 141.9 12.6 143.5 9.3 142.5 6.1 139.2 2.9 134.1 0.0 128.0 -2.7 121.8 -5.1 116.6 -7.4 113.0 -9.8 111.6 -12.3 112.5 -15.2 115.7 -18.5 120.5 -22.2 126.1 -26.2 131.5 -30.2 136.0 -33.9 138.7 -37.3 139.1 -40.0 137.1 -41.9 132.9 -43.1 127.0 -43.8 120.3 -44.2 113.6 -44.7 107.8 -45.6 103.6 -47.3 101.5 -50.1 101.5 -53.9 103.5 -58.6 106.9 -64.0 110.9 -69.6 114.7 -74.9 117.5 -79.3 118.7 -82.6 118.0 -84.4 115.1 -84.8 110.5 -84.0 104.6 -82.3 98.1 -80.4 91.6 -78.8 86.0 -78.3 81.8 -79.2 79.2 -81.8 78.3 -86.0 78.8 -91.6 80.4 -98.1 82.3 -104.6 84.0 -110.5 84.8 -115.1 84.4 -118.0 82.6 -118.7 79.3 -117.5 74.9 -114.7 69.6 -110.9 64.0 -106.9 58.6 -103.5 53.9 -101.5 50.1 -101.5 47.3 -103.6 45.6 -107.8 44.7 -113.6 44.2 -120.3 43.8 -127.0 43.1 -132.9 41.9 -137.1 40.0 -139.1 37.3 -138.7 33.9 -136.0 30.2 -131.5 26.2 -126.1 22.2 -120.5 18.5 -115.7 15.2 -112.5 12.3 -111.6 9.8 -113.0 7.4 -116.6 5.1 -121.8 2.7 -128.0 0.0 -134.1 -2.9 -139.2 -6.1 -142.5 -9.3 -143.5 -12.6 -141.9 -15.5 -138.1 -18.2 -132.6 -20.4 -126.1 -22.2 -119.5 -23.8 -113.9 -25.3 -110.0 -26.9 -108.2 -29.0 -108.7 -31.7 -111.3 -35.1 -115.4 -39.2 -120.3 -43.8 -125.0 -48.6 -128.7 -53.3 -130.7 -57.5 -130.5 -60.9 -128.1 -63.2 -123.6 -64.3 -117.6 -64.5 -110.9 -64.0 -104.2 -63.2 -98.4 -62.7 -94.1 -62.9 -91.7 -64.2 -91.3 -66.9 -92.6 -71.0 -95.1 -76.3 -98.1 -82.3 -100.8 -88.4 -102.7 -94.1 -103.1 -98.7 -101.8 -101.8 -98.7 -103.1 -94.1 -102.7 -88.4 -100.8 -82.3 -98.1 -76.3 -95.1 -71.0 -92.6 -66.9 -91.3 -64.2 -91.7 -62.9 -94.1 -62.7 -98.4 -63.2 -104.2 -64.0 -110.9 -64.5 -117.6 -64.3 -123.6 -63.2 -128.1 -60.9 -130.5 -57.5 -130.7 -53.3 -128.7 -48.6 -125.0 -43.8 -120.3 -39.2 -115.4 -35.1 -111.3 -31.7 -108.7 -29.0 -108.2 -26.9 -110.0 -25.3 -113.9 -23.8 -119.5 -22.2 -126.1 -20.4 -132.6 -18.2 -138.1 -15.5 -141.9 -12.6 -143.5 -9.3 -142.5 -6.1 -139.2 -2.9 -134.1 -0.0 -128.0 2.7 -121.8 5.1 -116.6 7.4 -113.0 9.8 -111.6 12.3 -112.5 15.2 -115.7 18.5 -120.5 22.2 -126.1 26.2 -131.5 30.2 -136.0 33.9 -138.7 37.3 -139.1 40.0 -137.1 41.9 -132.9 43.1 -127.0 43.8 -120.3 44.2 -113.6 44.7 -107.8 45.6 -103.6 47.3 -101.5 50.1 -101.5 53.9 -103.5 58.6 -106.9 64.0 -110.9 69.6 -114.7 74.9 -117.5 79.3 -118.7 82.6 -118.0 84.4 -115.1 84.8 -110.5 84.0 -104.6 82.3 -98.1 80.4 -91.6 78.8 -86.0 78.3 -81.8 79.2 -79.2 81.8 -78.3 86.0 -78.8 91.6 -80.4 98.1 -82.3 104.6 -84.0 110.5 -84.8 115.1 -84.4 118.0 -82.6 118.7 -79.3 117.5 -74.9 114.7 -69.6 110.9 -64.0 106.9 -58.6 103.5 -53.9 101.5 -50.1 101.5 -47.3 103.6 -45.6 107.8 -44.7 113.6 -44.2 120.3 -43.8 127.0 -43.1 132.9 -41.9 137.1 -40.0 139.1 -37.3 138.7 -33.9 136.0 -30.2 131.5 -26.2 126.1 -22.2 120.5 -18.5 115.7 -15.2 112.5 -12.3 111.6 -9.8 113.0 -7.4 116.6 -5.1 121.8 -2.7Z"/>
+<path id="g2" pathLength="1" d="M92.0 0.0 99.5 2.9 106.0 6.2 110.6 9.7 112.9 13.2 112.5 16.5 109.4 19.3 103.9 21.5 96.8 23.0 88.9 23.8 80.9 24.2 73.9 24.5 68.5 24.9 65.4 26.0 64.6 27.9 66.1 30.8 69.6 34.9 74.4 40.1 79.7 46.0 84.7 52.2 88.7 58.3 91.0 63.7 91.2 67.9 89.2 70.5 85.1 71.4 79.3 70.6 72.4 68.3 65.1 65.1 58.0 61.4 51.8 58.2 46.9 55.9 43.6 55.2 42.0 56.4 41.8 59.8 42.8 65.0 44.3 71.9 46.0 79.7 47.2 87.6 47.6 94.9 46.9 100.6 45.0 104.4 42.0 105.6 38.0 104.4 33.4 100.8 28.5 95.3 23.8 88.9 19.5 82.2 15.7 76.3 12.7 71.8 10.2 69.6 8.2 69.9 6.4 72.7 4.5 77.7 2.5 84.4 0.0 92.0 -2.9 99.5 -6.2 106.0 -9.7 110.6 -13.2 112.9 -16.5 112.5 -19.3 109.4 -21.5 103.9 -23.0 96.8 -23.8 88.9 -24.2 80.9 -24.5 73.9 -24.9 68.5 -26.0 65.4 -27.9 64.6 -30.8 66.1 -34.9 69.6 -40.1 74.4 -46.0 79.7 -52.2 84.7 -58.3 88.7 -63.7 91.0 -67.9 91.2 -70.5 89.2 -71.4 85.1 -70.6 79.3 -68.3 72.4 -65.1 65.1 -61.4 58.0 -58.2 51.8 -55.9 46.9 -55.2 43.6 -56.4 42.0 -59.8 41.8 -65.0 42.8 -71.9 44.3 -79.7 46.0 -87.6 47.2 -94.9 47.6 -100.6 46.9 -104.4 45.0 -105.6 42.0 -104.4 38.0 -100.8 33.4 -95.3 28.5 -88.9 23.8 -82.2 19.5 -76.3 15.7 -71.8 12.7 -69.6 10.2 -69.9 8.2 -72.7 6.4 -77.7 4.5 -84.4 2.5 -92.0 0.0 -99.5 -2.9 -106.0 -6.2 -110.6 -9.7 -112.9 -13.2 -112.5 -16.5 -109.4 -19.3 -103.9 -21.5 -96.8 -23.0 -88.9 -23.8 -80.9 -24.2 -73.9 -24.5 -68.5 -24.9 -65.4 -26.0 -64.6 -27.9 -66.1 -30.8 -69.6 -34.9 -74.4 -40.1 -79.7 -46.0 -84.7 -52.2 -88.7 -58.3 -91.0 -63.7 -91.2 -67.9 -89.2 -70.5 -85.1 -71.4 -79.3 -70.6 -72.4 -68.3 -65.1 -65.1 -58.0 -61.4 -51.8 -58.2 -46.9 -55.9 -43.6 -55.2 -42.0 -56.4 -41.8 -59.8 -42.8 -65.0 -44.3 -71.9 -46.0 -79.7 -47.2 -87.6 -47.6 -94.9 -46.9 -100.6 -45.0 -104.4 -42.0 -105.6 -38.0 -104.4 -33.4 -100.8 -28.5 -95.3 -23.8 -88.9 -19.5 -82.2 -15.7 -76.3 -12.7 -71.8 -10.2 -69.6 -8.2 -69.9 -6.4 -72.7 -4.5 -77.7 -2.5 -84.4 -0.0 -92.0 2.9 -99.5 6.2 -106.0 9.7 -110.6 13.2 -112.9 16.5 -112.5 19.3 -109.4 21.5 -103.9 23.0 -96.8 23.8 -88.9 24.2 -80.9 24.5 -73.9 24.9 -68.5 26.0 -65.4 27.9 -64.6 30.8 -66.1 34.9 -69.6 40.1 -74.4 46.0 -79.7 52.2 -84.7 58.3 -88.7 63.7 -91.0 67.9 -91.2 70.5 -89.2 71.4 -85.1 70.6 -79.3 68.3 -72.4 65.1 -65.1 61.4 -58.0 58.2 -51.8 55.9 -46.9 55.2 -43.6 56.4 -42.0 59.8 -41.8 65.0 -42.8 71.9 -44.3 79.7 -46.0 87.6 -47.2 94.9 -47.6 100.6 -46.9 104.4 -45.0 105.6 -42.0 104.4 -38.0 100.8 -33.4 95.3 -28.5 88.9 -23.8 82.2 -19.5 76.3 -15.7 71.8 -12.7 69.6 -10.2 69.9 -8.2 72.7 -6.4 77.7 -4.5 84.4 -2.5Z"/>
+<path id="g3" pathLength="1" d="M52.0 0.0 58.1 2.3 63.6 5.0 67.7 8.0 70.1 11.1 70.6 14.0 69.1 16.6 65.6 18.5 60.6 19.7 54.6 20.1 48.0 19.9 41.6 19.2 35.9 18.3 31.3 17.5 28.1 17.2 26.6 17.8 26.7 19.4 28.1 22.2 30.6 26.1 33.6 31.1 36.8 36.8 39.5 42.7 41.4 48.5 42.2 53.5 41.7 57.5 40.0 59.9 37.1 60.6 33.3 59.5 28.9 56.8 24.4 52.8 19.9 48.0 15.9 43.0 12.4 38.3 9.7 34.5 7.7 32.1 6.2 31.4 5.2 32.6 4.2 35.6 3.2 40.1 1.8 45.8 0.0 52.0 -2.3 58.1 -5.0 63.6 -8.0 67.7 -11.1 70.1 -14.0 70.6 -16.6 69.1 -18.5 65.6 -19.7 60.6 -20.1 54.6 -19.9 48.0 -19.2 41.6 -18.3 35.9 -17.5 31.3 -17.2 28.1 -17.8 26.6 -19.4 26.7 -22.2 28.1 -26.1 30.6 -31.1 33.6 -36.8 36.8 -42.7 39.5 -48.5 41.4 -53.5 42.2 -57.5 41.7 -59.9 40.0 -60.6 37.1 -59.5 33.3 -56.8 28.9 -52.8 24.4 -48.0 19.9 -43.0 15.9 -38.3 12.4 -34.5 9.7 -32.1 7.7 -31.4 6.2 -32.6 5.2 -35.6 4.2 -40.1 3.2 -45.8 1.8 -52.0 0.0 -58.1 -2.3 -63.6 -5.0 -67.7 -8.0 -70.1 -11.1 -70.6 -14.0 -69.1 -16.6 -65.6 -18.5 -60.6 -19.7 -54.6 -20.1 -48.0 -19.9 -41.6 -19.2 -35.9 -18.3 -31.3 -17.5 -28.1 -17.2 -26.6 -17.8 -26.7 -19.4 -28.1 -22.2 -30.6 -26.1 -33.6 -31.1 -36.8 -36.8 -39.5 -42.7 -41.4 -48.5 -42.2 -53.5 -41.7 -57.5 -40.0 -59.9 -37.1 -60.6 -33.3 -59.5 -28.9 -56.8 -24.4 -52.8 -19.9 -48.0 -15.9 -43.0 -12.4 -38.3 -9.7 -34.5 -7.7 -32.1 -6.2 -31.4 -5.2 -32.6 -4.2 -35.6 -3.2 -40.1 -1.8 -45.8 -0.0 -52.0 2.3 -58.1 5.0 -63.6 8.0 -67.7 11.1 -70.1 14.0 -70.6 16.6 -69.1 18.5 -65.6 19.7 -60.6 20.1 -54.6 19.9 -48.0 19.2 -41.6 18.3 -35.9 17.5 -31.3 17.2 -28.1 17.8 -26.6 19.4 -26.7 22.2 -28.1 26.1 -30.6 31.1 -33.6 36.8 -36.8 42.7 -39.5 48.5 -41.4 53.5 -42.2 57.5 -41.7 59.9 -40.0 60.6 -37.1 59.5 -33.3 56.8 -28.9 52.8 -24.4 48.0 -19.9 43.0 -15.9 38.3 -12.4 34.5 -9.7 32.1 -7.7 31.4 -6.2 32.6 -5.2 35.6 -4.2 40.1 -3.2 45.8 -1.8Z"/>
+</defs>
+<g><use href="#g1" transform="rotate(0.00)"/><use href="#g1" transform="rotate(2.86)"/><use href="#g1" transform="rotate(5.71)"/><use href="#g1" transform="rotate(8.57)"/><use href="#g1" transform="rotate(11.43)"/><use href="#g1" transform="rotate(14.29)"/><use href="#g1" transform="rotate(17.14)"/></g>
+<g><use href="#g2" transform="rotate(0.00)"/><use href="#g2" transform="rotate(5.00)"/><use href="#g2" transform="rotate(10.00)"/><use href="#g2" transform="rotate(15.00)"/><use href="#g2" transform="rotate(20.00)"/><use href="#g2" transform="rotate(25.00)"/></g>
+<g><use href="#g3" transform="rotate(0.00)"/><use href="#g3" transform="rotate(9.00)"/><use href="#g3" transform="rotate(18.00)"/><use href="#g3" transform="rotate(27.00)"/><use href="#g3" transform="rotate(36.00)"/></g>
+    </svg>
+    <a class="profil" href="https://www.mydealz.de/profile/Oreki_Houtarou" rel="noopener">
+      <span class="avatar" aria-hidden="true">O</span>
+      <span>Oreki_Houtarou <small>auf mydealz</small></span>
+    </a>
+
+    <h1>Ich werbe dich und du bekommst den Großteil.</h1>
+    <ol class="ablauf">
+      <li>Tipp auf eine Bank, dann siehst du, was du tun musst.</li>
+      <li>Schreib mir auf <a href="https://www.mydealz.de/profile/Oreki_Houtarou" rel="noopener">mydealz</a>, dann bekommst du Link oder Code.</li>
+      <li>Sobald die Bank mir meine Prämie gutschreibt, überweise ich dir deinen Anteil.</li>
+    </ol>
+  </div>
+</header>
 <main>
-  <a class="profil" href="https://www.mydealz.de/profile/Oreki_Houtarou" rel="noopener">
-    <span class="avatar" aria-hidden="true">O</span>
-    <span>Oreki_Houtarou <small>auf mydealz</small></span>
-  </a>
-
-  <h1>Ich werbe dich und du bekommst den Großteil.</h1>
-  <p class="intro">Hier siehst du, bei welchen Banken und Karten ich werben kann und wie viel bei dir landet. Meinen Anteil überweise ich dir, sobald die Bank mir die Prämie gutgeschrieben hat. Tipp auf eine Bank für die Schritte. Wenn du loslegen willst, schreib mir auf <a href="https://www.mydealz.de/profile/Oreki_Houtarou" rel="noopener">mydealz</a>, dann bekommst du Link oder Code.</p>
-
   <div class="liste">
     <details class="deal" data-bis="2026-12-15">
       <summary>
-        <span class="punkt" style="--c:#ff6200" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#ff6200" aria-hidden="true">ING</span>
         <span class="name"><b>ING</b><small>Girokonto</small><span class="frist">bis 15.12.</span></span>
         <span class="betrag">255 €</span>
       </summary>
@@ -138,9 +232,28 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
       </div>
     </details>
 
+    <details class="deal">
+      <summary>
+        <span class="punkt" style="--c:#ff6200" aria-hidden="true">ING</span>
+        <span class="name"><b>ING</b><small>Geschäftskonto</small><span class="frist offen">ohne Enddatum</span></span>
+        <span class="betrag">90 €</span>
+      </summary>
+      <div class="inhalt">
+        <p>90 € von meinen 125 € Werberprämie.</p>
+        <h3>Das musst du tun</h3>
+        <ol>
+          <li>Dein erstes ING Geschäftskonto über meinen Link eröffnen</li>
+          <li>Innerhalb von 3 Monaten nach der Eröffnung mindestens eine ausgehende Überweisung oder Kartenzahlung machen</li>
+          <li>Das Konto bis zur Auszahlung behalten</li>
+        </ol>
+        <p class="hinweis">In den letzten 12 Monaten darfst du kein Geschäftskonto bei der ING gehabt haben. Die ING zahlt meine Prämie im 6. Monat nach der Eröffnung aus, danach bekommst du deinen Anteil. Die 125 € sind eine Aktion der ING, ein Enddatum nennt sie nicht.</p>
+        <a class="los" href="https://www.mydealz.de/profile/Oreki_Houtarou" rel="noopener">Link per Nachricht anfragen</a>
+      </div>
+    </details>
+
     <details class="deal" data-bis="2026-12-31">
       <summary>
-        <span class="punkt" style="--c:#00857c" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#00857c" aria-hidden="true">q</span>
         <span class="name"><b>quirion</b><small>ETF-Depot</small><span class="frist">bis 31.12.</span></span>
         <span class="betrag">85 €</span>
       </summary>
@@ -159,7 +272,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal" data-bis="2027-01-03">
       <summary>
-        <span class="punkt" style="--c:#191c1f" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#191c1f" aria-hidden="true">R</span>
         <span class="name"><b>Revolut</b><small>Konto, Depot optional</small><span class="frist">bis 03.01.</span></span>
         <span class="betrag">bis 80 €</span>
       </summary>
@@ -180,7 +293,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal" data-bis="2027-02-14">
       <summary>
-        <span class="punkt" style="--c:#0046aa" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#0046aa" aria-hidden="true">P</span>
         <span class="name"><b>PAYBACK American Express</b><small>Kreditkarte</small><span class="frist">bis 14.02.2027</span></span>
         <span class="betrag">60 €</span>
       </summary>
@@ -199,7 +312,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#004481" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#004481;--g:.74rem" aria-hidden="true">BBVA</span>
         <span class="name"><b>BBVA</b><small>Girokonto</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">60 €</span>
       </summary>
@@ -217,7 +330,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal" data-bis="2026-12-15">
       <summary>
-        <span class="punkt" style="--c:#FFF500" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#FFF500;--t:#1b1f1c" aria-hidden="true">c</span>
         <span class="name"><b>comdirect</b><small>Girokonto, Depot oder Tagesgeld</small><span class="frist">bis 15.12.</span></span>
         <span class="betrag">55 €</span>
       </summary>
@@ -235,7 +348,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal" data-bis="2026-12-15">
       <summary>
-        <span class="punkt" style="--c:#ff6200" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#ff6200" aria-hidden="true">ING</span>
         <span class="name"><b>ING</b><small>Extra-Konto (Tagesgeld)</small><span class="frist">bis 15.12.</span></span>
         <span class="betrag">55 €</span>
       </summary>
@@ -253,7 +366,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#ff6200" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#ff6200" aria-hidden="true">ING</span>
         <span class="name"><b>ING</b><small>Direkt-Depot</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">55 €</span>
       </summary>
@@ -271,26 +384,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#ff6200" aria-hidden="true"></span>
-        <span class="name"><b>ING</b><small>Geschäftskonto</small><span class="frist offen">ohne Enddatum</span></span>
-        <span class="betrag">90 €</span>
-      </summary>
-      <div class="inhalt">
-        <p>90 € von meinen 125 € Werberprämie.</p>
-        <h3>Das musst du tun</h3>
-        <ol>
-          <li>Dein erstes ING Geschäftskonto über meinen Link eröffnen</li>
-          <li>Innerhalb von 3 Monaten nach der Eröffnung mindestens eine ausgehende Überweisung oder Kartenzahlung machen</li>
-          <li>Das Konto bis zur Auszahlung behalten</li>
-        </ol>
-        <p class="hinweis">In den letzten 12 Monaten darfst du kein Geschäftskonto bei der ING gehabt haben. Die ING zahlt meine Prämie im 6. Monat nach der Eröffnung aus, danach bekommst du deinen Anteil. Die 125 € sind eine Aktion der ING, ein Enddatum nennt sie nicht.</p>
-        <a class="los" href="https://www.mydealz.de/profile/Oreki_Houtarou" rel="noopener">Link per Nachricht anfragen</a>
-      </div>
-    </details>
-
-    <details class="deal">
-      <summary>
-        <span class="punkt" style="--c:#063773" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#063773" aria-hidden="true">C24</span>
         <span class="name"><b>C24</b><small>Girokonto</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">50 €</span>
       </summary>
@@ -309,7 +403,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#1F57F1" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#1F57F1" aria-hidden="true">b</span>
         <span class="name"><b>bevestor</b><small>Robo-Advisor-Depot</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">40 €</span>
       </summary>
@@ -328,7 +422,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal" data-ab="2026-12-16">
       <summary>
-        <span class="punkt" style="--c:#ff6200" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#ff6200" aria-hidden="true">ING</span>
         <span class="name"><b>ING</b><small>Girokonto</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">35 €</span>
       </summary>
@@ -346,7 +440,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#000000" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#000000" aria-hidden="true">OKX</span>
         <span class="name"><b>OKX</b><small>Krypto-Börse</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">35 €</span>
       </summary>
@@ -365,7 +459,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#36a18b" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#36a18b" aria-hidden="true">N26</span>
         <span class="name"><b>N26</b><small>Girokonto</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">20 €</span>
       </summary>
@@ -384,7 +478,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#3c1053" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#3c1053" aria-hidden="true">S</span>
         <span class="name"><b>SumUp Pay</b><small>App &amp; Karte</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">15 €</span>
       </summary>
@@ -403,7 +497,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#ff2e63" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#ff2e63" aria-hidden="true">S</span>
         <span class="name"><b>Shoop</b><small>Cashback</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">15 €</span>
       </summary>
@@ -422,7 +516,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#5b2d90" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#5b2d90" aria-hidden="true">T</span>
         <span class="name"><b>TopCashback</b><small>Cashback</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">15 €</span>
       </summary>
@@ -440,7 +534,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#8a6d3b" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#8a6d3b" aria-hidden="true">e</span>
         <span class="name"><b>ether.fi</b><small>Krypto-Karte</small><span class="frist offen">ohne Enddatum</span></span>
         <span class="betrag">bis 15 $</span>
       </summary>
@@ -459,7 +553,7 @@ footer { margin-top: 3rem; color: var(--leise); font-size: .85rem; }
 
     <details class="deal">
       <summary>
-        <span class="punkt" style="--c:#9aa19c" aria-hidden="true"></span>
+        <span class="punkt" style="--c:#9aa19c;--t:#1b1f1c" aria-hidden="true">e</span>
         <span class="name"><b>epap</b></span>
         <span class="betrag text">auf Anfrage</span>
       </summary>
