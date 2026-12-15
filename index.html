@@ -126,14 +126,15 @@ main { max-width: 40rem; margin: -3.5rem auto 0; padding: 0 1rem 4rem; position:
 }
 .name b { display: block; font-weight: 650; font-size: 1.05rem; line-height: 1.25; }
 .name small { color: var(--leise); font-size: .88rem; }
-.frist { display: inline-block; margin-left: .35rem; padding: .05rem .5rem; border-radius: 999px; background: var(--frist-bg); color: var(--frist); font-weight: 500; font-size: .76rem; }
+.frist { display: inline-block; white-space: nowrap; margin-left: .35rem; padding: .05rem .5rem; border-radius: 999px; background: var(--frist-bg); color: var(--frist); font-weight: 500; font-size: .76rem; }
 .frist.offen { background: var(--papier); color: var(--leise); }
 .betrag {
   text-align: right; white-space: nowrap; color: var(--geld);
   font: 600 1.7rem/1 var(--serif); letter-spacing: -.01em;
   font-variant-numeric: lining-nums tabular-nums;
 }
-.betrag.text { font-size: 1.05rem; }
+.betrag.text { font-size: 1.35rem; }
+.betrag small { display: block; margin-top: .25rem; font: 500 .78rem/1.2 var(--sans); }
 
 .inhalt { padding: .25rem 1.1rem 1.5rem 4.75rem; }
 .inhalt p, .inhalt ol { margin: .5rem 0; }
