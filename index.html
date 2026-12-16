@@ -34,6 +34,22 @@
 }
 :root[data-modus="hell"] { color-scheme: light; }
 :root[data-modus="dunkel"] { color-scheme: dark; }
+/* Ältere Browser ohne light-dark() (z. B. iOS bis 17.4): nur Systemeinstellung, kein Schalter */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --tinte: #10372a; --papier: #f1f4ef; --flaeche: #ffffff; --linie: #e1e6df;
+    --text: #17201b; --leise: #5b6760; --geld: #0a7a4c; --geld-bg: #e3f3ea;
+    --knopf: #10372a; --knopf-text: #ffffff; --frist-bg: #fff0cf; --frist: #8a5300;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --tinte: #123a2c; --papier: #0d1310; --flaeche: #161d19; --linie: #26302a;
+      --text: #e9f0ec; --leise: #98a59e; --geld: #5fd8a0; --geld-bg: #173327;
+      --knopf: #5fd8a0; --knopf-text: #0b241a; --frist-bg: #3a2c12; --frist: #ffc766;
+    }
+  }
+  .kopf .modus { display: none; }
+}
 * { box-sizing: border-box; }
 body {
   margin: 0;
